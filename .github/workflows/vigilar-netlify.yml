@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '*/15 * * * *'
   workflow_dispatch:
+    inputs:
+      prueba:
+        description: Solo comprobar que la clave puede editar el DNS, sin cambiar nada
+        type: boolean
+        default: false
 permissions:
   contents: write
   issues: write
@@ -18,6 +23,7 @@ jobs:
       - id: vigilar
         env:
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          PRUEBA: ${{ inputs.prueba }}
         run: bash herramientas/vigilar-netlify.sh
       # Aviso a Pol: una issue nueva le llega por correo.
       - if: steps.vigilar.outputs.cambio != ''

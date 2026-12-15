@@ -37,6 +37,16 @@ cambiar() { # id nombre destino
     | jq -e '.success' >/dev/null
 }
 
+# Modo prueba: reescribe cada registro con lo que ya tiene. Comprueba que la clave puede editar sin cambiar nada.
+if [ "${PRUEBA:-}" = true ]; then
+  for par in "$id_apex $destino_apex" "$id_www $destino_www"; do
+    set -- $par
+    cf -X PATCH "$API/zones/$zona/dns_records/$1" --data "{\"content\":\"$2\"}" | jq -e '.success' >/dev/null
+  done
+  echo "Prueba: la clave puede editar el DNS (reescrito igual, sin cambios)"
+  exit 0
+fi
+
 if netlify_ok; then
   if [ "$destino_apex" = "$GITHUB" ]; then
     cambiar "$id_apex" "$DOMINIO" "$NETLIFY_APEX"
