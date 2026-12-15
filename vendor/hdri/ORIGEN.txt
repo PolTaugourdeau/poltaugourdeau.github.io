@@ -1,0 +1,5 @@
+Fondos HDRI de Poly Haven (https://polyhaven.com), licencia CC0: dominio público, uso comercial permitido sin atribución.
+Copia de respaldo para car-viewer.html cuando dl.polyhaven.org (detrás de Cloudflare) no responde. Bajados el 14-dic-2026.
+- zwartkops_straight_sunset (1k, 2k, 4k): https://polyhaven.com/a/zwartkops_straight_sunset  (la web usa la de 8k; aquí va a 4k por tamaño)
+- industrial_pipe_and_valve_01 (4k): https://polyhaven.com/a/industrial_pipe_and_valve_01
+- studio_small_09 (1k, 2k): https://polyhaven.com/a/studio_small_09

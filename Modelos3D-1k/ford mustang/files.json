@@ -1,0 +1,23 @@
+{
+  "Objetos": [
+    "Ford mustang.zip"
+  ],
+  "Texturas": [
+    "blinn1SG_Roughness_1001.zip",
+    "blinn1SG_Roughness_1002.zip",
+    "blinn1SG_Roughness_1003.zip",
+    "blinn4SG_Roughness_1001.zip",
+    "blinn4SG_Roughness_1002.zip",
+    "blinn4SG_Roughness_1003.zip",
+    "UV_set2_Cristales.zip",
+    "UV_set3_Wheels.zip",
+    "blinn1SG_Roughness_1001-1k.zip",
+    "blinn1SG_Roughness_1002-1k.zip",
+    "blinn1SG_Roughness_1003-1k.zip",
+    "blinn4SG_Roughness_1001-1k.zip",
+    "blinn4SG_Roughness_1002-1k.zip",
+    "blinn4SG_Roughness_1003-1k.zip",
+    "UV_set2_Cristales-1k.zip",
+    "UV_set3_Wheels-1k.zip"
+  ]
+}

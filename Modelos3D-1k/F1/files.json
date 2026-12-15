@@ -1,0 +1,31 @@
+{
+  "Objetos": [
+    "car.zip"
+  ],
+  "Texturas": [
+    "UV_01_carroceria1_Mixed_AO_1001.zip",
+    "UV_01_carroceria1_Roughness_1002.zip",
+    "UV_01_carroceria1_Roughness_1003.zip",
+    "UV_02_PiezasInteriores.zip",
+    "UV_03_InteriorCaroceria.zip",
+    "UV_04_Aleron_Opacity_1001.zip",
+    "UV_04_Aleron_Opacity_1002.zip",
+    "UV_05_ruedas.zip",
+    "UV_06_Suspension_pedales_luz.zip",
+    "UV_07_Motor.zip",
+    "UV_08_Volante_01.zip",
+    "UV_09_Volante_02.zip",
+    "UV_01_carroceria1_Mixed_AO_1001-1k.zip",
+    "UV_01_carroceria1_Roughness_1002-1k.zip",
+    "UV_01_carroceria1_Roughness_1003-1k.zip",
+    "UV_02_PiezasInteriores-1k.zip",
+    "UV_03_InteriorCaroceria-1k.zip",
+    "UV_04_Aleron_Opacity_1001-1k.zip",
+    "UV_04_Aleron_Opacity_1002-1k.zip",
+    "UV_05_ruedas-1k.zip",
+    "UV_06_Suspension_pedales_luz-1k.zip",
+    "UV_07_Motor-1k.zip",
+    "UV_08_Volante_01-1k.zip",
+    "UV_09_Volante_02-1k.zip"
+  ]
+}

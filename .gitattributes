@@ -1,2 +1,2 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Sin conversión de fin de línea: el navegador comprueba el hash (SRI) de las librerías de vendor/, y con CRLF deja de coincidir y la web sale en blanco.
+vendor/** -text
