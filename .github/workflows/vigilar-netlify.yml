@@ -1,0 +1,42 @@
+# Cada 15 minutos mira si Netlify sirve poltaugourdeau.com y, si no, pasa el DNS a esta copia.
+name: Vigilar Netlify
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency: vigilar-netlify
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: herramientas
+      - id: vigilar
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: bash herramientas/vigilar-netlify.sh
+      # Aviso a Pol: una issue nueva le llega por correo.
+      - if: steps.vigilar.outputs.cambio != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CAMBIO: ${{ steps.vigilar.outputs.cambio }}
+        run: |
+          if [ "$CAMBIO" = github ]; then t="La web se sirve ahora desde GitHub Pages"; b="Netlify no respondía (sin créditos o caído). El DNS de poltaugourdeau.com apunta a poltaugourdeau.github.io. HTTPS puede tardar hasta una hora en estar listo."
+          else t="La web vuelve a servirse desde Netlify"; b="Netlify responde otra vez y el DNS se ha devuelto a Netlify."; fi
+          gh issue create -R "$GITHUB_REPOSITORY" --title "$t" --body "$b"
+      # GitHub apaga las tareas programadas tras 60 días sin commits: un commit al mes lo evita.
+      - name: Mantener viva la tarea
+        run: |
+          git fetch --depth=1 origin "$GITHUB_REF_NAME"
+          ultimo=$(git log -1 --format=%ct FETCH_HEAD)
+          if [ $(( $(date +%s) - ultimo )) -gt $(( 30 * 86400 )) ]; then
+            date -u +%F > herramientas/ultima-comprobacion.txt
+            git config user.name "vigilar-netlify"; git config user.email "actions@users.noreply.github.com"
+            git add herramientas/ultima-comprobacion.txt
+            git commit -m "Mantener viva la tarea de vigilancia"
+            git push
+          fi
