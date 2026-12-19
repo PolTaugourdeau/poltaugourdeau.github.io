@@ -1,0 +1,15 @@
+# Detector de claves (seguridad, 19-dic): en cada subida y PR, busca claves reales en el repo. Si encuentra una, sale en rojo.
+# Sin acciones de terceros: solo el checkout oficial de GitHub y node.
+name: claves
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node .github/buscar-claves.mjs
