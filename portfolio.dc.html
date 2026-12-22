@@ -1008,6 +1008,9 @@ const ES = {"Client support":"Atención al cliente","Live chat support, exchange
 // AI_REEL: el vídeo de la puerta IA del inicio. Sin src, se ve el poster.
 const AI_REEL = { src: '', poster: 'uploads/ia/f1-hd-1.jpg' };
 // Claude Wrapped: lee datos/claude-cifras.json (lo genera wrapped.py en el PC de Pol) y pinta cifras fijas y una tarjeta que se pasa sola.
+// Primero las cifras vivas (el servidor de casa las sube a ese repo cada pocas horas, sin volver a publicar la web); si fallan, la copia publicada.
+// No vale poltaugourdeau.github.io: su CNAME redirige a esta misma web.
+const WRAP_VIVO = 'https://raw.githubusercontent.com/PolTaugourdeau/poltaugourdeau.github.io/main/datos/claude-cifras.json';
 const WRAP_URL = 'datos/claude-cifras.json';
 // Solo estos proyectos salen con su nombre: el resto son carpetas temporales sin sentido fuera de su PC y van a "otros".
 const WRAP_PROY = { 'F1 Game': 'F1 Game', 'JARVIS': 'JARVIS', 'Portfolio web': 'Portfolio web', 'Agente de inversión': ['Investment agent', 'Agente de inversión'], 'Cerebro': ['Second brain', 'Cerebro'], 'FX Library': 'FX Library' };
@@ -1027,8 +1030,10 @@ const WRAP = {
   esc: s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]),
   init(cmp) {
     this.cmp = cmp;
-    fetch(WRAP_URL, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(d => { if (typeof d.horas !== 'number' || !Array.isArray(d.proyectos) || !d.personalidad) throw new Error('el JSON no tiene el formato de wrapped.py'); this.d = d; this.paint(); })
+    const leer = url => fetch(url, { cache: 'no-cache', signal: AbortSignal.timeout(6000) }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(d => { if (typeof d.horas !== 'number' || !Array.isArray(d.proyectos) || !d.personalidad) throw new Error('el JSON no tiene el formato de wrapped.py'); return d; });
+    leer(WRAP_VIVO).catch(e => { console.warn('Claude Wrapped: sin cifras vivas, uso la copia publicada', e); return leer(WRAP_URL); })
+      .then(d => { this.d = d; this.paint(); })
       .catch(e => { console.error('Claude Wrapped: no se pudieron leer las cifras de ' + WRAP_URL, e); const b = document.getElementById('wrap-box'); if (b) { b.innerHTML = '<p style="margin:0;padding:22px;border-radius:18px;border:1px dashed color-mix(in srgb,var(--color-text) 18%,transparent);color:var(--color-neutral-300)">Figures not available right now.</p>'; cmp.tr(); } });
   },
   stop() { clearTimeout(this.tm); this.io && this.io.disconnect(); },
