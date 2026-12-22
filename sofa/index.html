@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Textos en inglés aquí; el español va en data-es (texto) y data-es-label (aria-label o alt). Los de demo.js, en su tabla EN. -->
+<title>3D sofa configurator — Pol Taugourdeau Pascual</title>
+<meta name="description" content="A 3D sofa you can turn, dress in 24 fabrics or in your own, and photograph from the browser. Concept demo by Pol Taugourdeau Pascual.">
+<link rel="canonical" href="https://poltaugourdeau.com/sofa/">
+<link rel="alternate" hreflang="en" href="https://poltaugourdeau.com/sofa/">
+<link rel="alternate" hreflang="es" href="https://poltaugourdeau.com/sofa/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://poltaugourdeau.com/sofa/">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="3D sofa configurator">
+<meta property="og:description" content="Turn it, change the fabric, try your own and save the product photo.">
+<meta property="og:url" content="https://poltaugourdeau.com/sofa/">
+<meta property="og:image" content="https://poltaugourdeau.com/uploads/ia/sofa-1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="estilo.css">
+<link rel="modulepreload" href="vendor/three.min.js">
+<link rel="preload" href="sofa.bin" as="fetch" crossorigin fetchpriority="high">
+<link rel="preload" href="telas/sombra.webp" as="image" crossorigin>
+</head>
+<body>
+<a class="salto" href="#telas" data-es="Ir a elegir la tela">Skip to the fabrics</a>
+<header>
+  <a class="marca" href="../portfolio.dc.html#ai" data-es="← Portfolio de Pol Taugourdeau">← Pol Taugourdeau portfolio</a>
+  <nav aria-label="Sections" data-es-label="Secciones"><a href="#fotos" data-es="Las 24 fotos">The 24 photos</a><a href="#tu-tela" data-es="Tu tela">Your fabric</a><a href="#contacto" data-es="Contacto">Contact</a><a id="idioma" href="?lang=es" hreflang="es" lang="es">Español</a></nav>
+</header>
+<main>
+<section class="visor" aria-label="Sofa configurator" data-es-label="Configurador del sofá">
+  <div class="escena">
+    <div class="titular">
+      <h1 data-es="Todas las telas, sin una foto por tela">Every fabric, without a photo of each one</h1>
+      <p data-es="Un configurador 3D para fabricantes de sofás: el cliente elige la tela y la ve puesta, en la web de la marca.">A 3D configurator for sofa makers: customers pick a fabric and see it on the sofa, on the brand’s own website.</p>
+    </div>
+    <canvas id="lienzo" role="img" aria-label="Three-seat sofa in 3D" data-es-label="Sofá de tres plazas en 3D"></canvas>
+    <div id="cotas" aria-hidden="true"></div>
+    <img id="quieta" src="quieta.webp" alt="Three-seat sofa in sand linen" data-es-label="Sofá de tres plazas en lino arena">
+    <p id="carga" role="status" data-es="Cargando el 3D…">Loading the 3D model…</p>
+    <noscript><p id="sin">This viewer only shows the photo. To change the fabric, open the page in Chrome.</p></noscript>
+    <div class="vistas" role="group" aria-label="View" data-es-label="Vista">
+      <button data-vista="lado" aria-pressed="true" data-es="Entero">Whole</button><button data-vista="frente" aria-pressed="false" data-es="De frente">Front</button><button data-vista="cerca" aria-pressed="false" data-es="De cerca">Close-up</button><button id="medidas" aria-pressed="false" data-es="Medidas">Size</button>
+    </div>
+  </div>
+  <div class="panel" id="telas" tabindex="-1">
+    <fieldset><legend data-es="Tela">Fabric</legend><div class="familias" id="familias"></div></fieldset>
+    <fieldset><legend><b data-es="Color:">Color:</b> <span id="nombre-color"></span></legend><div class="colores" id="colores"></div></fieldset>
+    <fieldset><legend data-es="Cojines sueltos">Scatter cushions</legend><div class="seg" id="cojines"></div></fieldset>
+    <fieldset><legend data-es="Patas">Legs</legend><div class="seg" id="patas"></div></fieldset>
+    <div class="total">
+      <p><strong id="precio"></strong><span data-es="Sofá y precio de ejemplo">Sample sofa and price</span></p>
+      <button class="fuerte" id="foto" data-es="Hacer la foto">Take the photo</button>
+    </div>
+  </div>
+</section>
+
+<section class="fotos" id="fotos">
+  <div class="cab"><h2 data-es="24 fotos de producto, sin estudio">24 product photos, no studio</h2><p id="tiempo" data-es="Las está haciendo tu navegador, con el mismo modelo 3D.">Your browser is taking them now, from the same 3D model.</p></div>
+  <div class="rejilla" id="rejilla"></div>
+</section>
+
+<section class="propia" id="tu-tela">
+  <div>
+    <h2 data-es="Prueba con una tela tuya">Try a fabric of your own</h2>
+    <p data-es="Haz una foto de la tela de frente y con luz uniforme. Di cuántos centímetros se ven a lo ancho y el sofá se viste con ella a esa escala. Es una aproximación: en un encargo, cada tela se prepara para que case.">Photograph the fabric straight on, in even light. Say how many centimeters are visible across, and the sofa wears it at that scale. It is an approximation: in a commissioned project, each fabric is prepared so the pattern matches.</p>
+    <p class="nota" data-es="La foto no sale de tu dispositivo.">The photo never leaves your device.</p>
+  </div>
+  <div class="campos">
+    <label for="archivo" data-es="Foto de la tela">Fabric photo</label>
+    <input type="file" id="archivo" accept="image/jpeg,image/png,image/webp">
+    <label for="ancho" data-es="Centímetros de tela que se ven a lo ancho">Centimeters of fabric visible across</label>
+    <input type="number" id="ancho" min="2" max="200" step="1" value="20" inputmode="numeric">
+    <button class="fuerte" id="poner" disabled data-es="Ponerla en el sofá">Put it on the sofa</button>
+    <p id="aviso-tela" role="status"></p>
+  </div>
+</section>
+
+<section class="encargo" id="contacto">
+  <h2 data-es="¿Quieres algo así para tu producto?">Would you like this for your product?</h2>
+  <div>
+    <p data-es="Soy artista 3D. Cuéntame qué fabricas y en cuántos acabados, y te digo cómo lo haría.">I am a 3D artist. Tell me what you make and how many finishes it comes in, and I will tell you how I would approach it.</p>
+    <p class="acciones"><a class="fuerte" id="escribir" href="mailto:poltaugourdeau11@gmail.com?subject=3D%20configurator" data-es="Escribirme un correo">Send me an email</a><a href="../portfolio.dc.html#3d" data-es="Ver mis modelos 3D">See my 3D models</a></p>
+  </div>
+</section>
+</main>
+<footer><p data-es="Demostración propia: el sofá, las telas y los precios son de ejemplo. Modelo y telas creados por script en Blender y Python, con Claude Code.">Personal concept demo: the sofa, fabrics and prices are samples. Model and fabrics created by script in Blender and Python, with Claude Code.</p></footer>
+
+<dialog id="caja" aria-labelledby="t-foto"><h2 id="t-foto"></h2><img id="img-foto" alt=""><div><a class="fuerte" id="bajar" data-es="Guardar">Save</a><button id="acercar"></button><button id="cerrar" data-es="Cerrar">Close</button></div></dialog>
+<script type="module" src="demo.js"></script>
+</body>
+</html>
