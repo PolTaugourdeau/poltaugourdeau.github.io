@@ -1,0 +1,40 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Barro · taller de cerámica</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?display=swap&family=Inter:wght@400;500;600;800&family=Instrument+Serif:ital@0;1&family=Fredoka:wght@400;600;700"><link rel="stylesheet" href="lib/fx-spatial.css"><link rel="stylesheet" href="lib/fx-kit.css"><link rel="stylesheet" href="lib/bloques.css"><link rel="stylesheet" href="lib/tipos.css"><link rel="stylesheet" href="lib/base.css">
+<style>
+:root{--sp-bg:#fdeee4;--sp-ink:#4a2f3c;--sp-acc:#e8735a;--sp-acc2:#6bbfb0;--sp-dark:#fff;--l:#cdb8ff;--y:#ffd66b;--m:#a8e6cf;--r:#ffb3c1}
+body{font-family:Fredoka,sans-serif;font-size:17px}h1,h2,h3{font-weight:700}
+.clay{background:var(--c,#fff);border-radius:38px;box-shadow:inset 8px 8px 16px #fff9,inset -8px -8px 18px #0000001c,0 22px 34px -18px #4a2f3c55}
+.bl{position:absolute;border-radius:42% 58% 63% 37%/45% 40% 60% 55%;background:var(--c);box-shadow:inset 14px 14px 26px #fff8,inset -16px -18px 30px #0002;animation:blob 7s ease-in-out infinite alternate,cae 1.4s cubic-bezier(.2,1.7,.4,1) both;animation-delay:0s,var(--d);z-index:-1}
+@keyframes blob{to{border-radius:60% 40% 35% 65%/55% 62% 38% 45%;rotate:40deg}}@keyframes cae{from{translate:0 -100vh;scale:.3}}
+.hero .torno{padding:20px 0;width:min(900px,100%);margin:auto}.hero{min-height:100svh;display:grid;align-content:center;text-align:center;position:relative;padding:20px;isolation:isolate;overflow:hidden}
+h1{font-size:clamp(70px,11vw,150px);line-height:.85}h1 span{display:inline-block;animation:cae 1s cubic-bezier(.2,1.8,.4,1) both;animation-delay:calc(var(--i)*.09s + .3s)}h1 span:hover{translate:0 -20px;rotate:8deg;transition:.2s}
+.bt{font:600 18px Fredoka;border:0;padding:16px 30px;cursor:pointer;color:inherit;text-decoration:none;display:inline-block;transition:scale .2s var(--sp-ease)}.bt:hover{scale:1.07}.bt:active{scale:.94}
+h2{font-size:clamp(40px,6vw,80px);text-align:center;margin-bottom:30px}
+.torno{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;padding:80px 0}
+.cl svg{width:90px;height:80px;margin-bottom:10px}#pot{width:100%;height:min(430px,48svh);touch-action:none;cursor:grab}
+.sw{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.sw button{width:48px;height:48px;border:0;border-radius:50%;background:var(--c);cursor:pointer}.sw [aria-pressed=true]{outline:3px solid var(--sp-ink);outline-offset:3px}
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px;padding:60px 0 100px}.cl>div{padding:34px;transition:opacity .8s,translate .8s,rotate .4s var(--sp-ease)}.cl>div:hover{rotate:2deg}
+@media(max-width:800px){.torno{grid-template-columns:1fr}#pot{height:36svh}}
+</style></head><body>
+<header class="hero"><div class="bl" style="--c:var(--l);--d:.1s;width:30vw;height:30vw;left:-6vw;top:4vh"></div><div class="bl" style="--c:var(--y);--d:.3s;width:20vw;height:20vw;right:4vw;top:8vh"></div><div class="bl" style="--c:var(--m);--d:.5s;width:26vw;height:26vw;right:-6vw;bottom:2vh"></div><div class="bl" style="--c:var(--r);--d:.7s;width:16vw;height:16vw;left:12vw;bottom:6vh"></div>
+<div class="titulo"><h1 id="h">Barro</h1><p style="font-size:22px;margin:14px 0">Taller de cerámica para mancharse sin culpa.</p><p><a class="bt clay" href="#cl" style="--c:var(--sp-acc2)">Ver clases</a></p></div><section class="torno" id="t"><canvas id="pot" class="clay" aria-label="Torno: arrastra sobre la pieza para darle forma"></canvas><div><h2 style="text-align:left;font-size:34px">Haz tu pieza</h2><p>Arrastra sobre el barro: hacia fuera lo abre, hacia dentro lo cierra. Luego elige esmalte.</p><div class="sw"><button style="--c:#c4744a" aria-label="Barro crudo" aria-pressed="true"></button><button style="--c:#3f8f86" aria-label="Turquesa" aria-pressed="false"></button><button style="--c:#e8a0b4" aria-label="Rosa" aria-pressed="false"></button><button style="--c:#3c4f9a" aria-label="Cobalto" aria-pressed="false"></button><button style="--c:#e6d8b8" aria-label="Crema" aria-pressed="false"></button></div><button class="bt clay" id="re" style="--c:var(--y)">Empezar de nuevo</button></div></section>
+</header>
+<main class="w"><h2 id="cl">Clases</h2><div class="cl"><div class="clay rv" style="--c:var(--r)"><h3>Primer contacto</h3><p>2 horas. Te llevas una taza.</p><p><b>35 €</b></p></div><div class="clay rv" style="--c:var(--m)"><h3>Torno, 4 sábados</h3><p>De la pella al cuenco.</p><p><b>140 €</b></p></div><div class="clay rv" style="--c:var(--l)"><h3>En familia</h3><p>A partir de 6 años. Delantales incluidos.</p><p><b>25 € por persona</b></p></div></div></main>
+<a class="volver" href="index.html" aria-label="Back to the gallery">←</a>
+<script src="lib/fx-kit.js"></script><script src="lib/base.js"></script>
+<script>$('#h').innerHTML=[...'Barro'].map((c,i)=>`<span style="--i:${i}">${c}</span>`).join('')
+const N=60,base=()=>[...Array(N)].map((_,i)=>{const u=i/(N-1),K=[[0,.24],[.1,.15],[.24,.14],[.6,.46],[.82,.36],[1,.2]];let j=0;while(u>K[j+1][0])j++;const[a,A]=K[j],[b,B]=K[j+1];return lerp(A,B,(1-Math.cos((u-a)/(b-a)*Math.PI))/2)});const t0=performance.now();let R=base(),color='#c4744a',giro=0,pt=null
+const c=$('#pot')
+const toca=e=>{const r=c.getBoundingClientRect(),y=e.clientY-r.top,x=Math.abs(e.clientX-r.left-r.width/2),H=r.height*.72,top=r.height*.12,i=(y-top)/H*N;if(i<-3||i>N+2)return;const q=clamp(x/(H*.62),.08,.66);for(let k=0;k<N;k++){const f=Math.exp(-(((k-i)/5)**2));R[k]=lerp(R[k],q,f*.22)}}
+c.onpointerdown=e=>{pt=e;c.setPointerCapture(e.pointerId);toca(e)};c.onpointermove=e=>{if(pt){pt=e;toca(e)}};c.onpointerup=c.onpointercancel=()=>pt=null
+lienzo(c,(x,w,h,t)=>{const H=h*.72,top=h*.12,cx=w/2,S=H*.62;if(pt)toca(pt);x.clearRect(0,0,w,h)
+ const nace=calm?1:ease(clamp((performance.now()-t0-700)/2200)),Q=R.map((v,i)=>lerp(Math.sin(clamp((i/N-.55)/.45)*Math.PI*.9)*.4,v,nace))
+ x.fillStyle='#8c7a80';x.beginPath();x.ellipse(cx,top+H+14,S*.8,22,0,0,7);x.fill()
+ const perfil=()=>{x.beginPath();x.moveTo(cx-Q[0]*S,top);for(let i=1;i<N;i++)x.lineTo(cx-Q[i]*S,top+i/(N-1)*H);x.quadraticCurveTo(cx,top+H+18,cx+Q[N-1]*S,top+H);for(let i=N-2;i>=0;i--)x.lineTo(cx+Q[i]*S,top+i/(N-1)*H);x.closePath()}
+ perfil();x.fillStyle=color;x.fill();x.save();perfil();x.clip();const g=x.createLinearGradient(cx-S*.6,0,cx+S*.6,0);g.addColorStop(0,'rgba(40,10,10,.55)');g.addColorStop(.32,'rgba(255,255,255,.35)');g.addColorStop(.55,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(40,10,10,.6)');x.fillStyle=g;x.fillRect(0,0,w,h)
+ if(color!=='#c4744a'){x.fillStyle='#c4744a';x.beginPath();x.moveTo(0,h);for(let X=0;X<=w;X+=6)x.lineTo(X,top+H*.76+Math.sin(X/17)*9+Math.sin(X/41)*14);x.lineTo(w,h);x.fill()}x.fillStyle='rgba(255,255,255,.28)';x.beginPath();x.ellipse(cx-S*.17,top+H*.55,7,H*.2,0,0,7);x.fill()
+ x.strokeStyle='rgba(0,0,0,.14)';x.lineWidth=2;for(let i=3;i<N;i+=5){const y=top+i/(N-1)*H;x.beginPath();x.ellipse(cx,y,Q[i]*S,7,0,0,Math.PI);x.stroke()}
+ x.fillStyle='rgba(255,255,255,.18)';for(let k=0;k<14;k++){const a=(t*3+k*.45)%(Math.PI*2),i=(k*13)%N;if(Math.sin(a)>0)x.fillRect(cx+Math.cos(a)*Q[i]*S,top+i/(N-1)*H,9*Math.sin(a),3)}x.restore()
+ x.fillStyle='rgba(60,20,20,.55)';x.beginPath();x.ellipse(cx,top,Q[0]*S,9,0,0,7);x.fill()})
+$$('.sw button').forEach(b=>b.onclick=()=>{color=b.style.getPropertyValue('--c');$$('.sw button').forEach(o=>o.setAttribute('aria-pressed',o===b))});$('#re').onclick=()=>R=base()
+const D=['M15 20h45v40q-22 14-45 0ZM60 28q22 2 0 24','M10 32h70q-6 38-35 38T10 32Z','M45 8a15 15 0 1 1-.1 0M28 72q0-36 17-36t17 36Z'];$$('.cl>div').forEach((d,i)=>d.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 90 80" fill="#fff8" stroke="var(--sp-ink)" stroke-width="3" stroke-linejoin="round"><path d="${D[i]}"/></svg>`))</script></body></html>

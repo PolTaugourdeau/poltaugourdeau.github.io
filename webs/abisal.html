@@ -1,0 +1,45 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ABISAL · videojuego</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?display=swap&family=Inter:wght@400;500;600;800&family=Instrument+Serif:ital@0;1&family=Orbitron:wght@500;900&family=Exo+2:wght@300;600"><link rel="stylesheet" href="lib/fx-spatial.css"><link rel="stylesheet" href="lib/fx-kit.css"><link rel="stylesheet" href="lib/bloques.css"><link rel="stylesheet" href="lib/tipos.css"><link rel="stylesheet" href="lib/base.css">
+<style>
+:root{--sp-bg:#01060d;--sp-ink:#d8f6ff;--sp-acc:#2fffd0;--sp-acc2:#8a7bff;--sp-dark:#01121a;--sp-s1:#8dffe6;--sp-s2:#2fffd0;--sp-accrgb:47 255 208;--r:#ff5ea8}
+body{font-family:'Exo 2',sans-serif;font-weight:300}h1,h2,h3{font-family:Orbitron,sans-serif;font-weight:900}
+#mar{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+.hero{height:100svh;min-height:560px;display:grid;place-content:center;text-align:center;padding:20px}
+h1{font-size:clamp(52px,14vw,210px);letter-spacing:.06em;text-shadow:0 0 50px rgb(47 255 208/.7);animation:emerge 3s .4s both}
+@keyframes emerge{from{opacity:0;filter:blur(30px);letter-spacing:.6em;translate:0 80px}}
+.hero p{font-size:20px;animation:emerge 2s 1.8s both}
+.tel{position:fixed;inset:0;z-index:20;pointer-events:none;background:var(--sp-bg);animation:abre 1.6s .1s cubic-bezier(.7,0,.2,1) forwards}@keyframes abre{from{clip-path:circle(150% at 50% 50%)}to{clip-path:circle(0% at 50% 50%)}}
+#prof{position:fixed;right:18px;top:50%;translate:0 -50%;writing-mode:vertical-rl;font:500 13px Orbitron;color:var(--sp-acc);letter-spacing:.3em}
+section.z{min-height:100svh;display:grid;align-content:center;padding:80px 0}
+h2{font-size:clamp(30px,5.5vw,70px);margin-bottom:30px}
+.cr{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.c{background:linear-gradient(160deg,rgb(8 40 52/.82),rgb(20 18 60/.78));border:1px solid rgb(47 255 208/.3);clip-path:polygon(24px 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%,0 24px);padding:26px;backdrop-filter:blur(8px);transition:opacity .8s,translate .8s,background .3s}.c:hover{background:rgb(47 255 208/.18)}
+.c h3{font-size:22px;margin-bottom:8px}.barra{height:5px;background:#ffffff18;margin:10px 0 3px}.barra i{display:block;height:100%;background:var(--sp-acc);width:0;transition:width 1.4s .3s}.c.in .barra i{width:var(--v)}.c small{opacity:.7}
+.fin{text-align:center}.c svg{width:100%;height:120px;margin-bottom:10px}@media(max-width:700px){#prof{writing-mode:horizontal-tb;top:12px;translate:0;right:14px;font-size:11px}}
+</style></head><body>
+<div class="tel" aria-hidden="true"></div><canvas id="mar" aria-hidden="true"></canvas><div id="prof">PROFUNDIDAD <span id="m">0</span> m</div>
+<main class="w"><header class="hero"><h1>ABISAL</h1><p>Baja. Alumbra. No hagas ruido.</p><p style="margin-top:30px"><a class="fx-btn fx-solid" href="#bichos" style="text-decoration:none">Sumergirse</a></p></header>
+<section class="z" id="bichos"><h2>Lo que vive abajo</h2><div class="cr">
+<article class="c rv"><h3 style="color:var(--sp-acc)">Farolera</h3><p>Medusa que ilumina cuevas. Si la asustas, apaga la luz.</p><div class="barra" style="--v:25%"><i></i></div><small>Peligro</small></article>
+<article class="c rv"><h3 style="color:var(--sp-acc2)">El Notario</h3><p>Pulpo viejo que recuerda cada vez que le has robado.</p><div class="barra" style="--v:60%"><i></i></div><small>Peligro</small></article>
+<article class="c rv"><h3 style="color:var(--r)">Madre Sima</h3><p>Nadie la ha visto entera. El sónar tampoco.</p><div class="barra" style="--v:100%"><i></i></div><small>Peligro</small></article></div></section>
+<section class="z fin"><h2>A 4.000 metros<br>no hay mapa</h2><p>Juego inventado para esta prueba. Mueve el ratón o el dedo: las medusas van hacia tu luz.</p><p style="margin-top:30px"><button class="fx-btn fx-solid" id="w">Avisarme cuando salga</button></p></section></main>
+<a class="volver" href="index.html" aria-label="Back to the gallery">←</a>
+<script src="lib/fx-kit.js"></script><script src="lib/base.js"></script>
+<script>const bicho=[['--sp-acc','M25 62Q25 15 80 15T135 62Q108 50 80 62T25 62Z','M50 62q-10 25 0 50M70 62q10 25 0 55M95 62q-10 25 0 52M115 62q10 25 0 45'],['--sp-acc2','M42 58Q34 8 80 8T118 58Q122 74 80 74T42 58Z','M50 70Q20 80 14 112M62 74Q48 100 56 116M80 75v42M98 74q14 26 6 42M110 70q30 10 36 42'],['--r','M8 62Q80 -6 152 62Q80 128 8 62Z','M80 38a24 24 0 1 0 .1 0M80 46v32']];$$('.c').forEach((c,i)=>c.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 160 120" fill="none" stroke="var(${bicho[i][0]})" stroke-width="2.5" stroke-linecap="round" style="filter:drop-shadow(0 0 8px var(${bicho[i][0]}))"><path d="${bicho[i][1]}" fill="var(${bicho[i][0]})" fill-opacity=".2"/><path d="${bicho[i][2]}"/></svg>`))
+$('#w').onclick=e=>e.target.textContent='Apuntado (de prueba) ✓'
+let mx=innerWidth/2,my=innerHeight*.7;addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY})
+const col=['--sp-acc','--sp-acc2','--r'].map(css),J=[],N=[]
+lienzo($('#mar'),(x,w,h,t)=>{const d=clamp(scrollY/(document.body.scrollHeight-h));$('#m').textContent=Math.round(d*4000)
+ if(!J.length){const r=rng(5);for(let i=0;i<9;i++)J.push({x:r()*w,y:r()*h,s:(14+r()*(i<2?70:30))*Math.min(1,.35+w/1600),c:col[i%3],f:r()*6,vx:0,vy:0});for(let i=0;i<160;i++)N.push([r(),r(),r()*1.6+.3])}
+ const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,`hsl(205 80% ${16-d*13}%)`);g.addColorStop(1,`hsl(225 80% ${6-d*4}%)`);x.globalCompositeOperation='source-over';x.fillStyle=g;x.fillRect(0,0,w,h)
+ x.globalCompositeOperation='lighter';if(d<.5)for(let i=0;i<6;i++){x.fillStyle=`rgba(120,220,255,${.035*(1-d*2)})`;x.beginPath();const a=w*(i/5)+Math.sin(t*.4+i)*60;x.moveTo(a,0);x.lineTo(a+60,0);x.lineTo(a-h*.3+260,h);x.lineTo(a-h*.3,h);x.fill()}
+ const l=x.createRadialGradient(mx,my,0,mx,my,260);l.addColorStop(0,'rgba(120,255,230,.16)');l.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=l;x.fillRect(0,0,w,h)
+ x.fillStyle='rgba(190,240,255,.5)';for(const[a,b,s]of N){x.beginPath();x.arc(a*w+Math.sin(t*.5+b*30)*9,((b+t*.006*s-d*s)%1+1)%1*h,s,0,7);x.fill()}
+ if(d>.55){const a=clamp((d-.55)/.35),ab=clamp((d-.72)/.25),ex=w*.5,ey=h*.34,R=Math.min(w,h)*.3;x.globalCompositeOperation='source-over';x.fillStyle=`rgba(0,0,6,${a*.75})`;x.beginPath();x.ellipse(ex,ey,R*2.6,R*1.5,0,0,7);x.fill();x.globalCompositeOperation='lighter';x.save();x.translate(ex,ey);x.beginPath();x.moveTo(-R,0);x.quadraticCurveTo(0,-R*ab*.8,R,0);x.quadraticCurveTo(0,R*ab*.8,-R,0);x.clip();const o=x.createRadialGradient(0,0,0,0,0,R);o.addColorStop(0,`rgba(255,94,168,${a})`);o.addColorStop(1,'rgba(60,0,60,.3)');x.fillStyle=o;x.fillRect(-R,-R,R*2,R*2);x.globalCompositeOperation='source-over';x.fillStyle='#000';x.beginPath();x.ellipse(clamp((mx-ex)/8,-30,30),0,R*.07,R*.34,0,0,7);x.fill();x.restore();x.globalCompositeOperation='lighter';x.strokeStyle=`rgba(255,94,168,${a*.6})`;x.lineWidth=3;x.beginPath();x.moveTo(ex-R,ey);x.quadraticCurveTo(ex,ey-R*ab*.8,ex+R,ey);x.stroke()}
+ for(const j of J){const p=(Math.sin(t*2.2+j.f)+1)/2,dx=mx-j.x,dy=my-j.y,D=Math.hypot(dx,dy)||1,push=p>.8?.09:.01;j.vx+=dx/D*push*(D>110?1:-2);j.vy+=dy/D*push*(D>110?1:-2)-.012;j.vx*=.975;j.vy*=.975;j.x+=j.vx;j.y+=j.vy;if(j.y<-150)j.y=h+100
+  j.y-=(d-(j.d??d))*j.s*14;j.d=d;if(j.y>h+160)j.y=-140
+  const s=j.s,a=Math.atan2(j.vx,-j.vy)*.5;x.save();x.translate(j.x,j.y);x.rotate(a);x.strokeStyle=j.c;x.fillStyle=j.c;x.shadowColor=j.c;x.shadowBlur=24
+  const ww=s*(1.1-p*.3),hh=s*(.75+p*.3);x.globalAlpha=.5;x.beginPath();x.moveTo(-ww,0);x.bezierCurveTo(-ww,-hh*1.5,ww,-hh*1.5,ww,0);for(let k=4;k>-4;k--)x.quadraticCurveTo(ww*(k-.5)/4,hh*.3,ww*(k-1)/4,0);x.fill()
+  x.globalAlpha=.7;x.lineWidth=1.4;for(let k=-3;k<=3;k++){x.beginPath();x.moveTo(ww*k/4,0);for(let i=1;i<=14;i++)x.lineTo(ww*k/4+Math.sin(t*3-i*.5+k+j.f)*i*.8,i*s*.17);x.stroke()}x.restore()}
+ x.globalAlpha=1})</script></body></html>

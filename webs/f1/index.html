@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pol Taugourdeau · From mesh to render</title>
+<meta name="claude:search" content="Portfolio de un artista 3D con su coche de carreras en tiempo real: se construye de malla a render al entrar, se despieza y gira al hacer scroll, y se puede cambiar la pintura.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{--acc:#ff7a2e;--bg:#06060a;--ink:#f5f2ee;--ink2:rgb(245 242 238/.64);--line:rgb(255 255 255/.14)}
+html{background:var(--bg);color-scheme:dark}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+#gl{position:fixed;inset:0;width:100vw;height:100lvh;display:block;z-index:0;touch-action:pan-y}
+body.dim #gl{opacity:.12}#gl{transition:opacity .6s}
+main{position:relative;z-index:1}
+section{min-height:150svh;position:relative}
+.txt{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(20px,6vw,96px) max(9svh,40px);box-sizing:border-box;pointer-events:none}
+.txt>*{pointer-events:auto;opacity:0;transform:translateY(40px);filter:blur(10px);transition:.9s cubic-bezier(.2,.8,.2,1);text-shadow:0 2px 30px #000}
+section.on .txt>*{opacity:1;transform:none;filter:none}
+section.on .txt>:nth-child(2){transition-delay:.08s}section.on .txt>:nth-child(3){transition-delay:.16s}section.on .txt>:nth-child(4){transition-delay:.24s}
+h1{margin:0;font:400 clamp(58px,11vw,170px)/.86 'Instrument Serif',Georgia,serif}
+h2{margin:0;font:400 clamp(46px,7vw,112px)/.92 'Instrument Serif',Georgia,serif;max-width:13ch}
+em{color:var(--acc)}
+p{margin:14px 0 0;max-width:42ch;line-height:1.6;color:var(--ink2);font-size:clamp(15px,1.3vw,18px)}
+.k{margin:0 0 12px;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--acc)}
+.nums{display:flex;gap:34px;margin-top:22px}.nums b{display:block;font:400 clamp(38px,4.6vw,70px)/1 'Instrument Serif',serif;font-variant-numeric:tabular-nums}.nums span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2)}
+.sw{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap}
+.sw button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--c);cursor:pointer;box-shadow:inset 0 6px 12px rgb(255 255 255/.35),inset 0 -8px 14px rgb(0 0 0/.45);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.sw button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:4px;transform:scale(1.12)}
+a,button{color:inherit;font:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.cta{display:inline-block;margin-top:24px;padding:16px 30px;border-radius:99px;background:var(--acc);color:#0a0503;font-weight:600;text-decoration:none;text-shadow:none;align-self:flex-start}
+#top{position:fixed;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;padding:20px clamp(16px,4vw,56px);font-size:12px;letter-spacing:.22em;text-transform:uppercase;pointer-events:none}
+#prog{position:fixed;z-index:4;left:0;top:0;height:3px;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(0)}
+#load{position:fixed;inset:0;z-index:5;background:var(--bg);display:grid;place-content:center;text-align:center;transition:opacity .7s,visibility .7s}
+#load b{font:400 clamp(70px,16vw,200px)/1 'Instrument Serif',serif;font-variant-numeric:tabular-nums}#load span{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink2)}
+#load.fin{opacity:0;visibility:hidden}
+.solid{background:var(--bg)}
+#reel{min-height:100svh;display:grid;place-items:center;perspective:1400px}
+#reel video{width:min(1500px,94vw);border-radius:22px;box-shadow:0 60px 140px -40px var(--acc);transform:rotateX(var(--rx,22deg)) scale(var(--s,.82));background:#000}
+#works{height:420svh;min-height:0}
+#works .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
+#track{display:flex;gap:5vw;padding:0 8vw;will-change:transform}
+figure{margin:0;flex:0 0 min(74vw,980px);position:relative}
+figure img{width:100%;height:66svh;object-fit:cover;border-radius:24px;display:block}
+figure img[data-fit=contain]{object-fit:contain;background:#000}
+figcaption{margin-top:14px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:400 clamp(28px,3.4vw,52px) 'Instrument Serif',serif}
+figcaption a{font:500 13px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+#end{min-height:100svh;display:grid;place-content:center;justify-items:center;text-align:center;padding:24px}
+#end h2{max-width:none;font-size:clamp(54px,11vw,180px)}
+#nogl{display:none;position:fixed;bottom:12px;left:12px;z-index:6;font-size:13px}
+@media(max-width:700px){
+ .txt{justify-content:flex-end;padding-bottom:5svh;background:linear-gradient(transparent 52%,rgb(4 4 7/.86) 78%)}
+ h1{font-size:19vw}h2{font-size:12.5vw;max-width:12ch} .nums{gap:22px}figure{flex-basis:86vw}figure img{height:52svh}figcaption{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){.txt>*{transition:none}}
+</style></head><body>
+<div id="load"><b id="pct">0</b><span>Loading the mesh</span></div>
+<div id="prog"></div>
+<div id="top"><span>Pol Taugourdeau</span><span id="mode">Wireframe</span></div>
+<canvas id="gl" aria-label="3D race car modelled by Pol Taugourdeau"></canvas>
+<div id="nogl">3D is not available on this device.</div>
+<main>
+<section data-s="hero"><div class="txt"><p class="k">3D Generalist · Games, film, advertising</p><h1>From mesh<br><em>to render.</em></h1><p>My own F1 car, live in your browser. Scroll.</p></div></section>
+<section data-s="detail"><div class="txt"><p class="k">01 · Hard surface</p><h2>Every part, <em>modelled.</em></h2><div class="nums"><div><b data-n="335">0</b><span>parts</span></div><div><b data-n="872212">0</b><span>triangles</span></div></div></div></section>
+<section data-s="explode" style="min-height:200svh"><div class="txt"><p class="k">02 · Breakdown</p><h2>Take it <em>apart.</em></h2><p>Wings, wheels, engine, suspension, cockpit and steering wheel.</p></div></section>
+<section data-s="wire"><div class="txt"><p class="k">03 · Topology</p><h2>Under the <em>paint.</em></h2></div></section>
+<section data-s="wind"><div class="txt"><p class="k">04 · Aero</p><h2>Built to cut <em>air.</em></h2></div></section>
+<section data-s="paint"><div class="txt"><p class="k">05 · Your turn</p><h2>Paint it. <em>Spin it.</em></h2><p>Pick a colour and drag the car.</p><div class="sw" role="group" aria-label="Paint colour">
+ <button style="--c:#e8500a" data-p="0" aria-pressed="true" aria-label="Orange"></button><button style="--c:#1668d8" data-p="1" aria-pressed="false" aria-label="Blue"></button><button style="--c:#08865a" data-p="2" aria-pressed="false" aria-label="Green"></button><button style="--c:#c8137c" data-p="3" aria-pressed="false" aria-label="Magenta"></button><button style="--c:#d9d9dd" data-p="4" aria-pressed="false" aria-label="Silver"></button></div></div></section>
+<div class="solid" id="after">
+<div id="reel"><video src="reel.mp4" muted loop playsinline controls preload="metadata" aria-label="Demo reel of the F1 car renders"></video></div>
+<section id="works"><div class="pin"><div id="track">
+ <figure><img src="HoverBike-1600.webp" alt="Sci-fi hoverbike render" loading="lazy"><figcaption>Hoverbike<a href="https://www.artstation.com/artwork/qe2Y0n" target="_blank" rel="noopener">ArtStation ↗</a></figcaption></figure>
+ <figure><img src="cyborg-1600.webp" data-fit="contain" alt="Cyborg character render" loading="lazy"><figcaption>Cyborg<a href="https://www.artstation.com/artwork/w0VgY6" target="_blank" rel="noopener">ArtStation ↗</a></figcaption></figure>
+ <figure><img src="porche-1600.webp" alt="Porsche model render" loading="lazy"><figcaption>Porsche<a href="https://www.artstation.com/artwork/Jv8DdD" target="_blank" rel="noopener">ArtStation ↗</a></figcaption></figure>
+ <figure><img src="submarino-1600.webp" alt="Submarine render" loading="lazy"><figcaption>Submarine<a href="https://www.artstation.com/artwork/yDzRAQ" target="_blank" rel="noopener">ArtStation ↗</a></figcaption></figure>
+</div></div></section>
+<div id="end"><p class="k">Available</p><h2>Open to new<br><em>opportunities.</em></h2><a class="cta" href="https://www.artstation.com/poltaugourdeau" target="_blank" rel="noopener">See my ArtStation</a></div>
+</div>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="main.js"></script>
+</body></html>
