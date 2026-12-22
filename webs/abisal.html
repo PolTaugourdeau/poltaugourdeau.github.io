@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ABISAL · videojuego</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ABISAL · video game</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?display=swap&family=Inter:wght@400;500;600;800&family=Instrument+Serif:ital@0;1&family=Orbitron:wght@500;900&family=Exo+2:wght@300;600"><link rel="stylesheet" href="lib/fx-spatial.css"><link rel="stylesheet" href="lib/fx-kit.css"><link rel="stylesheet" href="lib/bloques.css"><link rel="stylesheet" href="lib/tipos.css"><link rel="stylesheet" href="lib/base.css">
 <style>
 :root{--sp-bg:#01060d;--sp-ink:#d8f6ff;--sp-acc:#2fffd0;--sp-acc2:#8a7bff;--sp-dark:#01121a;--sp-s1:#8dffe6;--sp-s2:#2fffd0;--sp-accrgb:47 255 208;--r:#ff5ea8}
@@ -17,17 +17,17 @@ h2{font-size:clamp(30px,5.5vw,70px);margin-bottom:30px}
 .c h3{font-size:22px;margin-bottom:8px}.barra{height:5px;background:#ffffff18;margin:10px 0 3px}.barra i{display:block;height:100%;background:var(--sp-acc);width:0;transition:width 1.4s .3s}.c.in .barra i{width:var(--v)}.c small{opacity:.7}
 .fin{text-align:center}.c svg{width:100%;height:120px;margin-bottom:10px}@media(max-width:700px){#prof{writing-mode:horizontal-tb;top:12px;translate:0;right:14px;font-size:11px}}
 </style></head><body>
-<div class="tel" aria-hidden="true"></div><canvas id="mar" aria-hidden="true"></canvas><div id="prof">PROFUNDIDAD <span id="m">0</span> m</div>
-<main class="w"><header class="hero"><h1>ABISAL</h1><p>Baja. Alumbra. No hagas ruido.</p><p style="margin-top:30px"><a class="fx-btn fx-solid" href="#bichos" style="text-decoration:none">Sumergirse</a></p></header>
-<section class="z" id="bichos"><h2>Lo que vive abajo</h2><div class="cr">
-<article class="c rv"><h3 style="color:var(--sp-acc)">Farolera</h3><p>Medusa que ilumina cuevas. Si la asustas, apaga la luz.</p><div class="barra" style="--v:25%"><i></i></div><small>Peligro</small></article>
-<article class="c rv"><h3 style="color:var(--sp-acc2)">El Notario</h3><p>Pulpo viejo que recuerda cada vez que le has robado.</p><div class="barra" style="--v:60%"><i></i></div><small>Peligro</small></article>
-<article class="c rv"><h3 style="color:var(--r)">Madre Sima</h3><p>Nadie la ha visto entera. El sónar tampoco.</p><div class="barra" style="--v:100%"><i></i></div><small>Peligro</small></article></div></section>
-<section class="z fin"><h2>A 4.000 metros<br>no hay mapa</h2><p>Juego inventado para esta prueba. Mueve el ratón o el dedo: las medusas van hacia tu luz.</p><p style="margin-top:30px"><button class="fx-btn fx-solid" id="w">Avisarme cuando salga</button></p></section></main>
+<div class="tel" aria-hidden="true"></div><canvas id="mar" aria-hidden="true"></canvas><div id="prof">DEPTH <span id="m">0</span> m</div>
+<main class="w"><header class="hero"><h1>ABISAL</h1><p>Dive. Shine a light. Stay quiet.</p><p style="margin-top:30px"><a class="fx-btn fx-solid" href="#bichos" style="text-decoration:none">Dive in</a></p></header>
+<section class="z" id="bichos"><h2>What lives down there</h2><div class="cr">
+<article class="c rv"><h3 style="color:var(--sp-acc)">Lantern Jelly</h3><p>A jellyfish that lights up caves. Scare it and the light goes out.</p><div class="barra" style="--v:25%"><i></i></div><small>Danger</small></article>
+<article class="c rv"><h3 style="color:var(--sp-acc2)">The Notary</h3><p>An old octopus that remembers every time you stole from it.</p><div class="barra" style="--v:60%"><i></i></div><small>Danger</small></article>
+<article class="c rv"><h3 style="color:var(--r)">Mother Trench</h3><p>Nobody has seen all of her. Neither has the sonar.</p><div class="barra" style="--v:100%"><i></i></div><small>Danger</small></article></div></section>
+<section class="z fin"><h2>At 4,000 metres<br>there is no map</h2><p>A made-up game for this demo. Move your mouse or finger: the jellyfish swim to your light.</p><p style="margin-top:30px"><button class="fx-btn fx-solid" id="w">Tell me when it is out</button></p></section></main>
 <a class="volver" href="index.html" aria-label="Back to the gallery">←</a>
 <script src="lib/fx-kit.js"></script><script src="lib/base.js"></script>
 <script>const bicho=[['--sp-acc','M25 62Q25 15 80 15T135 62Q108 50 80 62T25 62Z','M50 62q-10 25 0 50M70 62q10 25 0 55M95 62q-10 25 0 52M115 62q10 25 0 45'],['--sp-acc2','M42 58Q34 8 80 8T118 58Q122 74 80 74T42 58Z','M50 70Q20 80 14 112M62 74Q48 100 56 116M80 75v42M98 74q14 26 6 42M110 70q30 10 36 42'],['--r','M8 62Q80 -6 152 62Q80 128 8 62Z','M80 38a24 24 0 1 0 .1 0M80 46v32']];$$('.c').forEach((c,i)=>c.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 160 120" fill="none" stroke="var(${bicho[i][0]})" stroke-width="2.5" stroke-linecap="round" style="filter:drop-shadow(0 0 8px var(${bicho[i][0]}))"><path d="${bicho[i][1]}" fill="var(${bicho[i][0]})" fill-opacity=".2"/><path d="${bicho[i][2]}"/></svg>`))
-$('#w').onclick=e=>e.target.textContent='Apuntado (de prueba) ✓'
+$('#w').onclick=e=>e.target.textContent='Signed up (demo) ✓'
 let mx=innerWidth/2,my=innerHeight*.7;addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY})
 const col=['--sp-acc','--sp-acc2','--r'].map(css),J=[],N=[]
 lienzo($('#mar'),(x,w,h,t)=>{const d=clamp(scrollY/(document.body.scrollHeight-h));$('#m').textContent=Math.round(d*4000)

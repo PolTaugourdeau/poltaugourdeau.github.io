@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BRISA · bebida con gas</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BRISA · sparkling drink</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?display=swap&family=Inter:wght@400;500;600;800&family=Instrument+Serif:ital@0;1&family=Unbounded:wght@500;800"><link rel="stylesheet" href="lib/fx-spatial.css"><link rel="stylesheet" href="lib/fx-kit.css"><link rel="stylesheet" href="lib/bloques.css"><link rel="stylesheet" href="lib/tipos.css"><link rel="stylesheet" href="lib/base.css">
 <style>
 :root{--sp-bg:#ff5a36;--sp-ink:#fff8ef;--sp-acc:#ffd23f;--sp-acc2:#fff;--sp-dark:#2b0a00;--sp-s1:#fff8ef;--sp-s2:#ffd23f;--sp-accrgb:255 210 63}
@@ -20,33 +20,33 @@ nav{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-b
 @media(max-width:700px){.txt{left:20px;right:20px;bottom:70px}.big{top:24%}}
 </style></head><body>
 
-<nav><span class="big" style="position:static;translate:none;font-size:20px;animation:none;color:inherit">brisa</span><a href="#tienda" style="text-decoration:none">Cesta <span id="n">0</span></a></nav>
-<section id="escena"><div class="fija"><div class="big" id="big">NARANJA</div><canvas id="gas" aria-hidden="true"></canvas><canvas id="gl" aria-label="Lata de BRISA en 3D"></canvas>
-<div class="txt" id="txt"><h2 id="tit">Fruta que pica</h2><p id="sub">Zumo de verdad, burbuja fina y nada de azúcar añadido. Baja y gírala.</p><p style="margin-top:18px"><button class="fx-btn fx-solid add">Añadir un pack de 6</button></p></div></div></section>
-<section class="tienda" id="tienda"><div class="w"><h2>Elige tu brisa</h2><div class="cards">
-<div class="card rv" style="--c:#ff5a36"><b>Naranja</b><p>Sanguina y un punto de jengibre.</p><button class="fx-btn fx-solid add">9,90 € · 6 latas</button></div>
-<div class="card rv" style="--c:#1f8a5b"><b>Lima</b><p>Lima, pepino y menta.</p><button class="fx-btn fx-solid add">9,90 € · 6 latas</button></div>
-<div class="card rv" style="--c:#7b2ff7"><b>Mora</b><p>Mora negra y lavanda.</p><button class="fx-btn fx-solid add">10,90 € · 6 latas</button></div></div></div></section>
+<nav><span class="big" style="position:static;translate:none;font-size:20px;animation:none;color:inherit">brisa</span><a href="#tienda" style="text-decoration:none">Cart <span id="n">0</span></a></nav>
+<section id="escena"><div class="fija"><div class="big" id="big">ORANGE</div><canvas id="gas" aria-hidden="true"></canvas><canvas id="gl" aria-label="BRISA can in 3D"></canvas>
+<div class="txt" id="txt"><h2 id="tit">Fruit that fizzes</h2><p id="sub">Real juice, fine bubbles and no added sugar. Scroll to spin it.</p><p style="margin-top:18px"><button class="fx-btn fx-solid add">Add a 6-pack</button></p></div></div></section>
+<section class="tienda" id="tienda"><div class="w"><h2>Pick your brisa</h2><div class="cards">
+<div class="card rv" style="--c:#ff5a36"><b>Orange</b><p>Blood orange with a touch of ginger.</p><button class="fx-btn fx-solid add">€9.90 · 6 cans</button></div>
+<div class="card rv" style="--c:#1f8a5b"><b>Lime</b><p>Lime, cucumber and mint.</p><button class="fx-btn fx-solid add">€9.90 · 6 cans</button></div>
+<div class="card rv" style="--c:#7b2ff7"><b>Berry</b><p>Blackberry and lavender.</p><button class="fx-btn fx-solid add">€10.90 · 6 cans</button></div></div></div></section>
 <a class="volver" href="index.html" aria-label="Back to the gallery">←</a>
 <script src="lib/fx-kit.js"></script><script src="lib/base.js"></script>
 <script>let n=0;$$('.add').forEach(b=>b.onclick=()=>{$('#n').textContent=++n})
-const S=[['NARANJA','#ff5a36','#ffd23f','Fruta que pica','Zumo de verdad, burbuja fina y nada de azúcar añadido. Baja y gírala.'],['LIMA','#1f8a5b','#d7ff5a','Fría por dentro','Lima, pepino y menta. 24 calorías por lata.'],['MORA','#7b2ff7','#ff9df0','Noche de verano','Mora negra y lavanda. La que se acaba primero.']]
+const S=[['ORANGE','#ff5a36','#ffd23f','Fruit that fizzes','Real juice, fine bubbles and no added sugar. Scroll to spin it.'],['LIME','#1f8a5b','#d7ff5a','Cold inside','Lime, cucumber and mint. 24 calories a can.'],['BERRY','#7b2ff7','#ff9df0','Summer night','Blackberry and lavender. The first one to run out.']]
 const B=[];lienzo($('#gas'),(x,w,h,t)=>{if(!B.length){const r=rng(7);for(let i=0;i<90;i++)B.push([r(),r(),2+r()**3*16,.03+r()*.09])}x.clearRect(0,0,w,h);x.strokeStyle='rgba(255,255,255,.55)';for(const[a,b,s,v]of B){const y=((b-t*v)%1+1)%1;x.beginPath();x.arc(a*w+Math.sin(t*2+b*40)*6,y*(h+40)-20,s,0,7);x.stroke()}})
 const encaja=()=>{const b=$('#big');b.style.fontSize='100px';b.style.fontSize=innerWidth*96/b.scrollWidth+'px'};document.fonts.ready.then(encaja);addEventListener('resize',encaja);let p=0,cur=-1;fijar($('#escena'),v=>{p=v;const i=Math.min(2,Math.floor(v*3));if(i===cur)return;cur=i;const s=S[i];document.documentElement.style.setProperty('--sp-bg',s[1]);document.documentElement.style.setProperty('--sp-acc',s[2]);$('#txt').classList.add('off');setTimeout(()=>{$('#big').textContent=s[0];encaja();$('#tit').textContent=s[3];$('#sub').textContent=s[4];$('#txt').classList.remove('off')},260)})
-import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js').then(T=>{
+import('../vendor/three-0.170/three.module.js').then(T=>{
  const r=new T.WebGLRenderer({canvas:$('#gl'),alpha:true,antialias:true}),sc=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,100);cam.position.z=10
  r.setPixelRatio(Math.min(2,devicePixelRatio));r.toneMapping=T.ACESFilmicToneMapping
  const etiqueta=s=>{const c=document.createElement('canvas');c.width=1536;c.height=900;const x=c.getContext('2d');x.fillStyle=s[1];x.fillRect(0,0,1536,900)
   x.fillStyle=s[2];for(let k=0;k<2;k++){const o=k*768;x.beginPath();x.moveTo(o,620);for(let i=0;i<=768;i+=16)x.lineTo(o+i,620+Math.sin(i/768*Math.PI*4)*60);x.lineTo(o+768,900);x.lineTo(o,900);x.fill()
   x.beginPath();x.arc(o+600,170,90,0,7);x.fill()}
-  x.textAlign='center';for(let k=0;k<2;k++){const o=384+k*768;x.fillStyle='#fff8ef';x.font='800 170px Unbounded,sans-serif';x.fillText('brisa',o,420);x.font='500 62px Unbounded,sans-serif';x.fillText(s[0],o,530);x.font='600 34px Inter';x.fillStyle=s[1];x.fillText('CON GAS · 33 cl',o,810)}
+  x.textAlign='center';for(let k=0;k<2;k++){const o=384+k*768;x.fillStyle='#fff8ef';x.font='800 170px Unbounded,sans-serif';x.fillText('brisa',o,420);x.font='500 62px Unbounded,sans-serif';x.fillText(s[0],o,530);x.font='600 34px Inter';x.fillStyle=s[1];x.fillText('SPARKLING · 33 cl',o,810)}
   const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t}
  const lata=new T.Group(),al=new T.MeshStandardMaterial({color:0xdfe3e8,metalness:1,roughness:.25})
  const cuerpo=new T.Mesh(new T.CylinderGeometry(1,1,2.9,96,1,true),new T.MeshPhysicalMaterial({metalness:.25,roughness:.32,clearcoat:1,clearcoatRoughness:.08}));lata.add(cuerpo)
  for(const s of[1,-1]){const pts=[[1,0],[.99,.04],[.86,.2],[.84,.25],[.8,.22],[.77,.14],[0,.13]].map(([a,b])=>new T.Vector2(a,b));const m=new T.Mesh(new T.LatheGeometry(pts,96),al);m.position.y=s*1.45;if(s<0)m.rotation.x=Math.PI;lata.add(m)}
  const anilla=new T.Mesh(new T.TorusGeometry(.19,.055,12,32),al);anilla.rotation.x=Math.PI/2;anilla.position.set(0,1.62,.2);anilla.scale.y=1.5;lata.add(anilla);sc.add(lata)
  sc.add(new T.HemisphereLight(0xffffff,0x553322,1.6));for(const[c,i,pos]of[[0xffffff,2.6,[3,3,4]],[0xfff0d0,3,[-5,1,1]],[0xffffff,2,[4,0,-3]]]){const l=new T.DirectionalLight(c,i);l.position.set(...pos);sc.add(l)}
- let tx=[];const hacer=()=>{tx=S.map(etiqueta);cuerpo.material.map=tx[0];cuerpo.material.needsUpdate=true;fotos()};const fotos=()=>{const W=r.domElement.width,H=r.domElement.height;r.setPixelRatio(1);r.setSize(260,400,false);cam.aspect=.65;cam.updateProjectionMatrix();$$('.card').forEach((card,i)=>{cuerpo.material.map=tx[i];lata.position.set(0,0,0);lata.scale.setScalar(1.45);lata.rotation.set(.18,-1.57,0);r.render(sc,cam);const im=new Image();im.src=r.domElement.toDataURL();im.alt='Lata '+S[i][0];card.prepend(im)});cuerpo.material.map=tx[0];r.setPixelRatio(Math.min(2,devicePixelRatio));size()};document.fonts.load('800 100px Unbounded').then(hacer,hacer)
+ let tx=[];const hacer=()=>{tx=S.map(etiqueta);cuerpo.material.map=tx[0];cuerpo.material.needsUpdate=true;fotos()};const fotos=()=>{const W=r.domElement.width,H=r.domElement.height;r.setPixelRatio(1);r.setSize(260,400,false);cam.aspect=.65;cam.updateProjectionMatrix();$$('.card').forEach((card,i)=>{cuerpo.material.map=tx[i];lata.position.set(0,0,0);lata.scale.setScalar(1.45);lata.rotation.set(.18,-1.57,0);r.render(sc,cam);const im=new Image();im.src=r.domElement.toDataURL();im.alt='Can '+S[i][0];card.prepend(im)});cuerpo.material.map=tx[0];r.setPixelRatio(Math.min(2,devicePixelRatio));size()};document.fonts.load('800 100px Unbounded').then(hacer,hacer)
  let mx=0,t0=performance.now();addEventListener('pointermove',e=>mx=e.clientX/innerWidth-.5)
  const size=()=>{const c=$('#gl');r.setSize(c.clientWidth,c.clientHeight,false);cam.aspect=c.clientWidth/c.clientHeight;cam.updateProjectionMatrix()};addEventListener('resize',size);size()
  let pv=0;const loop=t=>{const k=calm?1:clamp((t-t0)/1800),e=1-(1-k)**3,m=cam.aspect<.8;pv+=(p-pv)*.08
