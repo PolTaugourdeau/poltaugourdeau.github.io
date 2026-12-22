@@ -1,15 +1,29 @@
-# Detector de claves (seguridad, 19-dic): en cada subida y PR, busca claves reales en el repo. Si encuentra una, sale en rojo.
+# Detector de claves (seguridad, 19-dic): una vez al día (Pol, 22-dic: antes en cada subida y PR, gastaba los minutos gratis).
+# Mira la rama principal y las ramas con cambios de los últimos 2 días. Si encuentra una clave real, sale en rojo.
 # Sin acciones de terceros: solo el checkout oficial de GitHub y node.
 name: claves
-on: [push, pull_request]
+on:
+  schedule:
+    - cron: '37 3 * * *'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   buscar:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: node .github/buscar-claves.mjs
+          fetch-depth: 0
+      - run: |
+          cp .github/buscar-claves.mjs "$RUNNER_TEMP/buscar.mjs"
+          desde=$(date -d '2 days ago' +%s); vistos=" "; mal=0
+          for r in HEAD $(git for-each-ref --format='%(refname)' refs/remotes/origin); do
+            [ "$r" = HEAD ] || [ "$(git log -1 --format=%ct "$r")" -gt "$desde" ] || continue
+            t=$(git rev-parse "$r^{tree}"); case "$vistos" in *" $t "*) continue;; esac; vistos="$vistos$t "
+            git checkout -qf --detach "$r"
+            echo "== $r"; node "$RUNNER_TEMP/buscar.mjs" || mal=1
+          done
+          exit $mal
