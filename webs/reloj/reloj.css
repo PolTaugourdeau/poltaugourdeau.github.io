@@ -1,0 +1,50 @@
+/* Tema th-black de la FX Library. Colores solo por var(--sp-*). La letra es la misma que lleva la esfera. */
+@font-face { font-family: Barlow; src: url(fuentes/barlow-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: Barlow; src: url(fuentes/barlow-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+* { box-sizing: border-box; }
+html { background: var(--sp-bg); scrollbar-color: var(--sp-deep) transparent; }
+body { margin: 0; color: var(--sp-ink); font: 500 clamp(1.06rem, .98rem + .35vw, 1.3rem)/1.45 Barlow, "Arial Narrow", system-ui, sans-serif; background: none; overflow-x: clip; }
+#lienzo { position: fixed; inset: 0; width: 100%; height: 100lvh; opacity: 0; transition: opacity 1.1s var(--sp-io); }
+.listo #lienzo { opacity: 1; }
+.senala main { position: relative; z-index: 3; pointer-events: none; }
+.paso { min-height: 170lvh; padding-inline: max(clamp(1.25rem, 5vw, 5.5rem), env(safe-area-inset-left)); }
+.paso:first-child { min-height: 150lvh; }
+.paso.final { min-height: 150lvh; }
+.paso.final:focus { outline: none; }
+.texto { position: sticky; top: 0; min-height: 100svh; width: min(27rem, 36vw); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1.1rem; }
+.texto > * { margin: 0; pointer-events: auto; }
+h1, h2 { font-weight: 600; letter-spacing: -.02em; line-height: .98; text-wrap: balance; }
+h1 { font-size: clamp(2.7rem, 1.2rem + 5.1vw, 6rem); }
+h2 { font-size: clamp(2rem, 1.2rem + 2.7vw, 3.9rem); }
+.texto p { max-width: 34ch; color: var(--sp-ink2); text-wrap: pretty; }
+.paso:not(:first-child) .texto { opacity: var(--ver, 0); translate: 0 calc((1 - var(--ver, 0)) * 1.5rem); }
+.paso:first-child .texto { opacity: var(--ver, 1); }
+.fx-btn { font-family: inherit; font-size: 1.08rem; min-height: 48px; padding-inline: 1.6rem; margin-top: .5rem; }
+.v-iman { --mx: 0; --my: 0; transform: translate(calc(var(--mx) * 7px), calc(var(--my) * 6px)); transition: transform .2s ease-out; }
+.v-iman .fx-l { transform: translate(calc(var(--mx) * 4px), calc(var(--my) * 3px)); transition: transform .2s ease-out; }
+.capitulos { position: fixed; z-index: 6; display: flex; gap: 4px; top: max(14px, env(safe-area-inset-top)); left: clamp(1.25rem, 5vw, 5.5rem); right: clamp(1.25rem, 5vw, 5.5rem); }
+.capitulos i { flex: 1; height: 2px; background: rgb(var(--sp-w) / .16); overflow: hidden; position: relative; }
+.capitulos i::after { content: ""; position: absolute; inset: 0; background: var(--sp-acc); transform-origin: left; transform: scaleX(clamp(0, calc(var(--p, 0) * 5 - var(--n)), 1)); }
+.piezas { list-style: none; padding: 0; max-width: 21rem; display: flex; flex-wrap: wrap; gap: 0 1.1rem; width: 100%; }
+.piezas button { font: inherit; font-weight: 600; font-size: clamp(1.15rem, 1rem + .6vw, 1.55rem); line-height: 1.1; color: var(--sp-ink); background: none; border: 0; padding: .5rem 0; min-height: 44px; cursor: pointer; border-bottom: 2px solid transparent; transition: opacity .3s, border-color .2s; }
+.piezas:has(button:hover, button:focus-visible, [aria-pressed=true]) button:not(:hover, :focus-visible, [aria-pressed=true]) { opacity: .42; }
+.piezas button:hover, .piezas [aria-pressed=true] { border-color: var(--sp-acc); }
+.piezas button:focus-visible, .salto:focus-visible { outline: 2px solid var(--sp-acc2); outline-offset: 3px; }
+#ficha { min-height: 4.4em; }
+#carga { position: fixed; z-index: 4; margin: 0; right: clamp(1.25rem, 5vw, 5.5rem); bottom: 2rem; color: var(--sp-ink2); transition: opacity .4s; }
+.listo #carga { opacity: 0; visibility: hidden; }
+.salto { position: fixed; z-index: 9; left: 1rem; top: -4rem; background: var(--sp-acc); color: var(--sp-dark); padding: .7rem 1rem; }
+.salto:focus { top: 1rem; }
+footer { position: relative; z-index: 3; padding: 1.2rem clamp(1.25rem, 5vw, 5.5rem) max(1.4rem, env(safe-area-inset-bottom)); color: var(--sp-ink2); font-size: .98rem; background: var(--sp-bg); }
+footer p { margin: 0; max-width: 75ch; }
+.sin { position: fixed; inset: auto 1.25rem 2rem; z-index: 9; }
+@media (max-aspect-ratio: 1/1) {
+  .texto { width: 100%; justify-content: flex-end; padding-bottom: max(1.6rem, env(safe-area-inset-bottom)); gap: .7rem; }
+  .texto::before { content: ""; position: absolute; z-index: -1; inset: auto -1.25rem 0; height: 52%; background: linear-gradient(transparent, var(--sp-bg) 62%); pointer-events: none; }
+  #ficha { min-height: 3em; }
+  .final .texto { gap: .3rem; }
+  .piezas button { font-size: 1.12rem; }
+  .piezas { gap: 0 .95rem; max-width: none; }
+}
+@media (max-height: 560px) and (min-aspect-ratio: 1/1) { h1 { font-size: 2.6rem; } h2 { font-size: 1.9rem; } .texto { gap: .6rem; } .piezas button { font-size: 1rem; } #ficha { min-height: 3em; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; } .v-iman, .v-iman .fx-l { transform: none; } }

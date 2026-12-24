@@ -1,0 +1,31 @@
+/* FX Kit base — shared by every section page. Needs fx-spatial.css first. */
+.fx-demo { position: relative; min-height: 170px; display: grid; place-items: center; padding: 20px; margin: 6px; border-radius: 18px; }
+.fx-demo.m { min-height: 230px; } .fx-demo.l { min-height: 300px; } .fx-demo.xl { min-height: 380px; }
+.fx-demo.clip { overflow: hidden; }
+.fx-glass { background: linear-gradient(160deg, rgb(var(--sp-w) / .14), rgb(var(--sp-w) / .05)); -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%); box-shadow: inset 0 1px 0 rgb(var(--sp-w) / .26), inset 0 0 0 1px rgb(var(--sp-w) / .1), 0 24px 48px -24px rgb(0 0 0 / .7); border-radius: 18px; }
+.fx-glass-pop { background: linear-gradient(160deg, rgb(var(--sp-w) / .16), rgb(var(--sp-w) / .06)), color-mix(in srgb, var(--sp-bg) 78%, transparent); -webkit-backdrop-filter: blur(30px) saturate(170%); backdrop-filter: blur(30px) saturate(170%); box-shadow: inset 0 1px 0 rgb(var(--sp-w) / .28), inset 0 0 0 1px rgb(var(--sp-w) / .12), 0 30px 60px -20px rgb(0 0 0 / .75); border-radius: 16px; }
+.fx-col { display: flex; flex-direction: column; gap: 10px; }
+.fx-row { display: flex; align-items: center; gap: 10px; }
+.fx-muted { font-size: 12px; color: var(--sp-ink3); }
+.fx-b { font-weight: 500; }
+.hid { display: none !important; }
+.fx-ic { width: 36px; height: 36px; flex: none; border-radius: 12px; display: grid; place-items: center; font-size: 17px; background: rgb(var(--sp-w) / .1); box-shadow: inset 0 1px 0 rgb(var(--sp-w) / .2); }
+.fx-ic.acc { color: var(--sp-dark); background: radial-gradient(circle at 35% 30%, var(--sp-acc2), var(--sp-acc)); box-shadow: 0 6px 16px -6px var(--sp-acc); }
+.fx-av { width: 30px; height: 30px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 500; color: var(--sp-dark); background: radial-gradient(circle at 35% 30%, var(--sp-acc2), var(--sp-acc)); box-shadow: 0 0 0 2px rgb(0 0 0 / .3); }
+.fx-av.b { background: radial-gradient(circle at 35% 30%, var(--sp-hi), var(--sp-hi2)); }
+.fx-av.c { background: radial-gradient(circle at 35% 30%, var(--sp-coral), var(--sp-deep)); color: var(--sp-hi); }
+.fx-btn-sm { height: 38px; padding: 0 16px; font-size: 13px; }
+
+/* fields (shared) */
+.fx-field { position: relative; display: flex; flex-direction: column; gap: 7px; width: 270px; }
+.fx-field-lab { font-size: 12px; color: var(--sp-ink2); }
+.fx-field-hint { font-size: 11px; color: var(--sp-ink3); transition: color .3s; }
+.fx-field-box { position: relative; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border-radius: 14px; background: rgb(0 0 0 / .2); box-shadow: inset 0 0 0 1px rgb(var(--sp-w) / .12); transition: box-shadow .3s, background .3s; }
+.fx-field-box:focus-within { background: rgb(var(--sp-w) / .06); box-shadow: inset 0 0 0 1.5px var(--sp-acc), 0 0 26px -8px var(--sp-acc); }
+.fx-field-box input, .fx-field-box textarea { flex: 1; min-width: 0; height: 46px; border: 0; outline: 0; background: transparent; color: var(--sp-ink); font: 400 14px/1.4 inherit; font-family: inherit; }
+.fx-field-box textarea { height: 92px; padding: 12px 0; resize: none; }
+.fx-field-box input::placeholder, .fx-field-box textarea::placeholder { color: var(--sp-ink3); }
+.fx-field-box > i { font-size: 17px; color: var(--sp-ink3); transition: color .3s, transform .4s var(--sp-ease); }
+.fx-field-box:focus-within > i:first-child { color: var(--sp-acc2); transform: scale(1.12); }
+.fx-field-icb { width: 30px; height: 30px; padding: 0; border: 0; border-radius: 9px; display: grid; place-items: center; background: transparent; color: var(--sp-ink3); cursor: pointer; font-size: 17px; transition: background .2s, color .2s; }
+.fx-field-icb:hover { background: rgb(var(--sp-w) / .1); color: var(--sp-ink); }
