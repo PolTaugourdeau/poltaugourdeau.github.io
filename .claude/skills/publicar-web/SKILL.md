@@ -42,7 +42,7 @@ página de precios antes de contar con el plan gratuito.
 El repositorio tiene que ser **público**:
 
 ```bash
-cd D:/Claude/<proyecto>
+cd <carpeta-del-proyecto>
 git init -b main && git add -A && git commit -m "primera version"
 gh repo create <nombre> --public --source=. --remote=origin --push
 gh api -X POST repos/<usuario>/<nombre>/pages -f "source[branch]=main" -f "source[path]=/"
@@ -97,7 +97,7 @@ Y el dato que lo pone en su sitio: **el 96,55 % de las páginas no recibe
 ni una visita de Google** (estudio de Ahrefs sobre su índice completo), y
 otro 1,94 % recibe entre una y diez al mes. Publicar no es llegar.
 
-**Antes de elegir tema o método, lee `D:/Claude/cerebro/MERCADO-WEB.md`**:
+**Antes de elegir tema o método, lee `MERCADO-WEB.md`**:
 quién tiene el tráfico, qué tipos de web funcionan para una persona sola y
 qué deja cada vía de monetización.
 
