@@ -63,7 +63,7 @@ Esto tiene que devolver una lista **vacía**:
 **Lo que NO se marca aquí aunque otras guías lo llamen "diseño de IA":** el
 negro neutro, una palabra del título en cursiva serif, la pastilla encima del
 título, los separadores `·`, las tarjetas con icono, recuento y flecha. Son
-el estilo de Pol (`D:/Claude/cerebro/LENGUAJE-VISUAL.md`), elegido a
+el estilo de Pol (`LENGUAJE-VISUAL.md`), elegido a
 proposito. Fuera de eso, donde el encargo deja libertad, no se gasta en los
 looks por defecto (crema con acento terracota, tarjetas todas iguales con la
 misma sombra gris, degradados de relleno).
@@ -223,7 +223,7 @@ decir que algo pasa cuando no se ha probado es el peor fallo de todos.
 
 Y si has aprendido algo que valga para el próximo encargo de este tipo,
 escríbelo en `web-nueva/especialidades/<tipo>.md`. Si es una decisión que
-no hay que volver a discutir, en `D:/Claude/cerebro/decisiones/`.
+no hay que volver a discutir, en su carpeta `decisiones/`.
 
 ---
 
